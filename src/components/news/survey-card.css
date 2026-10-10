@@ -1,0 +1,565 @@
+.community-survey {
+  --survey-ink: #202122;
+  --survey-muted: #65676a;
+  --survey-paper: #f3f3f0;
+  --survey-white: #fbfbf9;
+  --survey-mid: #e2e2de;
+  --survey-line: rgba(32, 33, 34, 0.16);
+  position: relative;
+  display: grid;
+  min-height: 394px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-rows: repeat(2, minmax(190px, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.community-survey__tile {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: 22px;
+  border: 1px solid rgba(32, 33, 34, 0.1);
+  border-radius: 18px;
+  background: var(--survey-paper);
+  box-shadow: 0 5px 16px rgba(23, 24, 25, 0.06);
+  color: var(--survey-ink);
+  isolation: isolate;
+}
+
+.community-survey__tile--vote {
+  grid-row: 1 / span 2;
+  min-height: 394px;
+  padding: 28px;
+  border-color: #171819;
+  background: #222324;
+  box-shadow: 0 12px 28px rgba(18, 19, 20, 0.18);
+  color: var(--survey-white);
+}
+
+.community-survey__tile h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--survey-ink);
+  font-size: 27px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.community-survey__badge {
+  position: relative;
+  z-index: 1;
+  color: var(--survey-muted);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.community-survey__tile--vote h2 {
+  max-width: 13ch;
+  margin-top: 18px;
+  color: var(--survey-white);
+  font-size: 30px;
+}
+
+.community-survey__tile--vote .community-survey__badge {
+  color: rgba(251, 251, 249, 0.68);
+}
+
+.community-survey__vote {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-bottom: 2px;
+}
+
+.community-survey__vote button,
+.community-survey__topics button,
+.community-survey__submit {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--survey-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.58);
+  color: var(--survey-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.community-survey__vote button {
+  padding: 9px 14px;
+}
+
+.community-survey__vote button:hover,
+.community-survey__topics button:hover,
+.community-survey__submit:hover {
+  border-color: rgba(32, 33, 34, 0.38);
+  background: var(--survey-white);
+  transform: translateY(-1px);
+}
+
+.community-survey__vote button.is-selected {
+  border-color: var(--survey-white);
+  background: var(--survey-white);
+  color: var(--survey-ink);
+}
+
+.community-survey__topics button.is-selected {
+  border-color: var(--survey-ink);
+  background: var(--survey-ink);
+  color: var(--survey-white);
+}
+
+.community-survey__vote button svg,
+.community-survey__topics button svg,
+.community-survey__submit svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.community-survey__tile--topics,
+.community-survey__tile--opinion {
+  justify-content: center;
+  padding: 22px;
+}
+
+.community-survey__tile--topics {
+  background: var(--survey-paper);
+}
+
+.community-survey__tile--opinion {
+  background: var(--survey-mid);
+}
+
+.community-survey__tile-copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.community-survey__tile-copy h2 {
+  font-size: 23px;
+}
+
+.community-survey__tile--topics .community-survey__tile-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.community-survey__topics {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.community-survey__topics button {
+  min-width: 0;
+  min-height: 33px;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 6px 8px;
+  font-size: 10px;
+}
+
+.community-survey__topics button svg {
+  width: 13px;
+  height: 13px;
+}
+
+.community-survey__topics button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.community-survey__submit {
+  position: relative;
+  z-index: 1;
+  min-height: 34px;
+  flex: none;
+  gap: 5px;
+  margin-top: 0;
+  padding: 6px 11px;
+  font-size: 10px;
+}
+
+.community-survey__submit svg {
+  width: 14px;
+  height: 14px;
+}
+
+.community-survey__tile--opinion .community-survey__tile-copy {
+  max-width: 68%;
+}
+
+.community-survey__hint {
+  display: block;
+  margin: 7px 0 5px;
+  color: var(--survey-muted);
+  font-size: 10px;
+}
+
+.community-survey__tile--opinion textarea {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  resize: none;
+  padding: 7px 9px;
+  border: 1px solid rgba(32, 33, 34, 0.2);
+  border-radius: 9px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--survey-ink);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.community-survey__tile--opinion textarea::placeholder {
+  color: #77797b;
+}
+
+.community-survey__tile--opinion .community-survey__submit {
+  margin-top: 8px;
+}
+
+.community-survey__illustration {
+  position: absolute;
+  z-index: 0;
+  inset-inline-end: 18px;
+  bottom: 18px;
+  display: grid;
+  width: 78px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(32, 33, 34, 0.1);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.48);
+  color: rgba(32, 33, 34, 0.48);
+  transform: rotate(-8deg);
+}
+
+.community-survey__tile--vote .community-survey__illustration {
+  border-color: rgba(251, 251, 249, 0.14);
+  background: rgba(251, 251, 249, 0.08);
+  color: rgba(251, 251, 249, 0.58);
+}
+
+.community-survey__tile--vote .community-survey__illustration {
+  inset-inline-end: 24px;
+  bottom: 68px;
+  width: 112px;
+  border-radius: 34px;
+}
+
+.community-survey__illustration svg {
+  width: 48px;
+  height: 48px;
+  stroke-width: 1.5;
+}
+
+.community-survey__tile--vote .community-survey__illustration svg {
+  width: 64px;
+  height: 64px;
+}
+
+.community-survey__notice {
+  position: relative;
+  z-index: 1;
+  min-height: 14px;
+  margin: 6px 0 0;
+  color: var(--survey-muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.community-survey__tile--vote .community-survey__notice {
+  margin-top: 8px;
+  color: rgba(251, 251, 249, 0.82);
+}
+
+.community-survey__tile--topics .community-survey__notice {
+  margin-top: auto;
+}
+
+.community-survey__tile--opinion .community-survey__notice {
+  margin-top: 5px;
+}
+
+.community-survey__completion {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid rgba(32, 33, 34, 0.12);
+  border-radius: 18px;
+  background: rgba(243, 243, 240, 0.98);
+  color: var(--survey-ink);
+  text-align: center;
+  animation: survey-completion-in 220ms ease-out both;
+}
+
+.community-survey__completion svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.8;
+}
+
+.community-survey__completion p {
+  max-width: 32ch;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.community-survey__completion svg:first-child {
+  animation: survey-spin 900ms linear infinite;
+}
+
+.community-survey--success .community-survey__completion {
+  border-color: #171819;
+  background: #222324;
+  color: var(--survey-white);
+}
+
+.community-survey--success .community-survey__completion svg {
+  animation: survey-completion-in 320ms ease-out both;
+}
+
+@keyframes survey-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes survey-completion-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.community-survey button:focus-visible,
+.community-survey textarea:focus-visible {
+  outline: 2px solid #55575a;
+  outline-offset: 2px;
+}
+
+.community-survey__tile--vote button:focus-visible {
+  outline-color: var(--survey-white);
+}
+
+.community-survey[dir="rtl"] .community-survey__vote,
+.community-survey[dir="rtl"] .community-survey__topics {
+  direction: rtl;
+}
+
+@media (max-width: 620px) {
+  .community-survey {
+    min-height: 250px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .community-survey__tile {
+    min-height: 0;
+    padding: 12px;
+    border-radius: 15px;
+  }
+
+  .community-survey__completion {
+    gap: 9px;
+    padding: 16px;
+    border-radius: 15px;
+  }
+
+  .community-survey__completion p {
+    font-size: 13px;
+  }
+
+  .community-survey__tile--vote {
+    grid-row: 1 / span 2;
+    min-height: 250px;
+    padding: 16px 14px;
+  }
+
+  .community-survey__tile--vote h2 {
+    max-width: 11ch;
+    margin-top: 12px;
+    font-size: 21px;
+  }
+
+  .community-survey__tile--topics,
+  .community-survey__tile--opinion {
+    justify-content: center;
+    padding: 11px;
+  }
+
+  .community-survey__tile-copy h2 {
+    font-size: 17px;
+  }
+
+  .community-survey__tile--topics .community-survey__tile-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 4px;
+  }
+
+  .community-survey__tile--topics .community-survey__tile-copy h2 {
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  .community-survey__topics {
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .community-survey__topics button {
+    min-height: 25px;
+    gap: 3px;
+    padding: 4px 5px;
+    font-size: 9px;
+  }
+
+  .community-survey__topics button svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .community-survey__topics button span {
+    white-space: nowrap;
+  }
+
+  .community-survey__topic-check {
+    display: none;
+  }
+
+  .community-survey__submit {
+    min-height: 27px;
+    gap: 4px;
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+
+  .community-survey__tile--topics .community-survey__submit {
+    gap: 3px;
+    padding-inline: 5px;
+    font-size: 8px;
+    white-space: nowrap;
+  }
+
+  .community-survey__submit svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .community-survey__tile--opinion .community-survey__tile-copy {
+    max-width: 100%;
+  }
+
+  .community-survey__tile--vote .community-survey__illustration {
+    inset-inline-end: 12px;
+    bottom: 84px;
+    width: 48px;
+    border-radius: 16px;
+  }
+
+  .community-survey__tile--vote .community-survey__illustration svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .community-survey__tile--opinion .community-survey__illustration {
+    display: none;
+  }
+
+  .community-survey__tile--opinion textarea {
+    min-height: 30px;
+    padding: 5px 7px;
+    font-size: 10px;
+  }
+
+  .community-survey__tile--opinion .community-survey__hint {
+    margin: 4px 0 3px;
+    font-size: 9px;
+  }
+
+  .community-survey__tile--opinion .community-survey__submit {
+    margin-top: 5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .community-survey {
+    min-height: 230px;
+  }
+
+  .community-survey__tile {
+    padding: 9px;
+  }
+
+  .community-survey__tile--vote {
+    min-height: 230px;
+    padding: 13px 11px;
+  }
+
+  .community-survey__tile--vote h2 {
+    font-size: 19px;
+  }
+
+  .community-survey__topics button {
+    font-size: 8px;
+  }
+
+  .community-survey__tile--vote .community-survey__illustration {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community-survey button {
+    transition: none;
+  }
+
+  .community-survey__completion,
+  .community-survey__completion svg {
+    animation: none;
+  }
+}

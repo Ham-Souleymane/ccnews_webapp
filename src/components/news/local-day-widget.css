@@ -1,0 +1,100 @@
+.news-app .compose-shortcuts button,.news-app .compose-shortcuts a{min-height:48px;font-size:16px!important;font-weight:750!important}
+.news-app .compose-shortcuts button svg,.news-app .compose-shortcuts a svg{width:22px;height:22px;stroke-width:2.2}
+.news-app .post-header strong{font-size:16px;font-weight:800}
+.news-app .post-header small{font-size:13px;font-weight:550}
+.news-app .post-header small svg{width:14px;height:14px}
+.news-app .post-actions button{font-size:13px;font-weight:650}
+.news-app .post-text{font-size:17px;line-height:1.65}
+.news-app .post-stats{font-size:13px}
+.news-app .local-day-widget{position:relative;isolation:isolate;margin:12px 0 16px;overflow:hidden;border:1px solid rgba(255,255,255,.3);border-radius:22px;background:rgba(30,42,48,.64);backdrop-filter:blur(28px) saturate(130%);color:#f4f2ed;box-shadow:0 18px 48px -20px rgba(7,12,18,.3),inset 0 1px 0 rgba(255,255,255,.32)}
+.news-app .local-day-widget::after{position:absolute;inset:1px;z-index:0;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.12),transparent 38%,rgba(255,255,255,.04));content:"";pointer-events:none}
+.news-app .local-day-widget>*{position:relative;z-index:1}
+.news-app .local-day-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.65fr);align-items:center;gap:16px;padding:14px 18px 12px}
+.news-app .local-day-clock,.news-app .local-day-place{display:grid;justify-items:start;align-content:start;min-width:0}
+.news-app .local-day-eyebrow{display:flex;align-items:center;gap:8px;color:#c6cbd0;font-size:13px;font-weight:700;line-height:1.3}
+.news-app .local-day-live-dot{width:9px;height:9px;flex:none;border-radius:50%;background:#f0b765;box-shadow:0 0 0 4px rgba(240,183,101,.14)}
+.news-app .local-day-time{display:block;margin-top:4px;color:#fff;font-size:38px;font-weight:750;line-height:1.05;font-variant-numeric:tabular-nums}
+.news-app .local-day-date{margin-top:4px;color:#c6cbd0;font-size:12px;font-weight:550;line-height:1.35}
+.news-app .local-day-place{justify-self:end;justify-items:end;gap:7px;text-align:end}
+.news-app .local-day-place>svg{width:21px;height:21px;color:#f0b765}
+.news-app .local-day-place>strong{font-size:18px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.news-app .local-day-place>span{display:flex;align-items:center;gap:6px;color:#c6cbd0;font-size:13px;font-weight:600;line-height:1.4}
+.news-app .local-day-place>span svg{width:15px;height:15px;color:#e4ae68}
+.news-app .local-day-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:rgba(8,12,16,.12);border-top:1px solid rgba(255,255,255,.1)}
+.news-app .local-day-prayer{display:grid;min-width:0;gap:3px}
+.news-app .local-day-prayer-value{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.news-app .local-day-prayer-value strong{font-size:18px;font-weight:800}
+.news-app .local-day-prayer-value>span{font-size:17px;font-weight:750;font-variant-numeric:tabular-nums}
+.news-app .local-day-prayer-value small{color:#c6cbd0;font-size:13px;font-weight:600}
+.news-app .local-day-weather{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0}
+.news-app .local-day-weather>svg{width:25px;height:25px;flex:none;color:#f0b765}
+.news-app .local-day-weather>span{display:grid;gap:1px}
+.news-app .local-day-weather>span strong{font-size:21px;font-weight:800;line-height:1.1}
+.news-app .local-day-weather>span small{color:#c6cbd0;font-size:12px;font-weight:600}
+.news-app .local-day-weather button{min-height:42px;gap:7px;padding:8px 11px;border:1px solid rgba(255,255,255,.2);border-radius:11px;color:#fff;font-size:13px;font-weight:750;white-space:normal}
+.news-app .local-day-weather button svg{width:18px;height:18px;flex:none;color:#f0b765}
+.news-app .local-day-hint{margin:0;padding:0 21px 12px;color:#f2c88d;font-size:13px;line-height:1.5}
+.news-app .local-day-hint button{margin-inline-start:8px;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:750;text-decoration:underline;cursor:pointer}
+.news-app .local-day-unavailable{color:#c6cbd0;font-size:13px;font-weight:600}
+.news-app .local-day-skeleton{display:block;flex:none;border-radius:6px;background:linear-gradient(100deg,rgba(255,255,255,.08) 30%,rgba(255,255,255,.2) 50%,rgba(255,255,255,.08) 70%);background-size:220% 100%;animation:local-day-shimmer 1.4s ease-in-out infinite}
+.news-app .local-day-skeleton-prayer{width:min(150px,35vw);height:18px;margin-top:5px}
+.news-app .local-day-skeleton-weather{width:96px;height:20px}
+.news-app .local-day-widget--loading .local-day-top{min-height:108px}
+.news-app .local-day-widget--loading .local-day-skeleton--label{width:86px;height:12px}
+.news-app .local-day-widget--loading .local-day-skeleton--time{width:124px;height:36px;margin-top:8px}
+.news-app .local-day-widget--loading .local-day-skeleton--date{width:min(190px,45vw);height:12px;margin-top:6px}
+.news-app .local-day-widget--loading .local-day-skeleton--place{width:110px;height:17px}
+.news-app .local-day-widget--loading .local-day-skeleton--hijri{width:140px;height:12px}
+.news-app .local-day-widget--loading .local-day-skeleton--prayer-label{width:96px;height:11px}
+.news-app .local-day-widget--loading .local-day-skeleton--prayer{width:min(155px,35vw);height:18px;margin-top:5px}
+.news-app .local-day-widget--loading .local-day-skeleton--weather-icon{width:25px;height:25px;border-radius:50%}
+.news-app .local-day-widget--loading .local-day-skeleton--weather{width:84px;height:20px}
+.news-app.theme-light .local-day-widget--loading .local-day-skeleton{background:linear-gradient(100deg,rgba(103,130,108,.14) 30%,rgba(103,130,108,.27) 50%,rgba(103,130,108,.14) 70%);background-size:220% 100%}
+@keyframes local-day-shimmer{to{background-position:-220% 0}}
+@media(prefers-reduced-motion:reduce){.news-app .local-day-skeleton{animation:none}}
+.news-app .local-day-toggle{display:flex;width:100%;min-height:40px;align-items:center;justify-content:space-between;padding:0 18px;border:0;border-top:1px solid rgba(255,255,255,.1);background:transparent;color:#f4f2ed;text-align:start;font-size:13px;font-weight:750}
+.news-app .local-day-toggle span{color:#f0b765;font-size:21px}
+.news-app .local-day-schedule{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:0 21px 16px}
+.news-app .local-day-schedule>div{display:grid;gap:5px;padding:9px 7px;border-radius:9px;background:rgba(255,255,255,.07);text-align:center}
+.news-app .local-day-schedule span{color:#c6cbd0;font-size:12px;font-weight:650}
+.news-app .local-day-schedule strong{font-size:14px;font-variant-numeric:tabular-nums}
+.news-app.theme-light .local-day-widget{border-color:rgba(121,157,127,.3);background:rgba(235,243,236,.62);backdrop-filter:blur(28px) saturate(150%);color:#27312b;box-shadow:0 18px 48px -20px rgba(55,83,59,.2),inset 0 1px 0 rgba(255,255,255,.9)}
+.news-app.theme-light .local-day-widget::after{background:linear-gradient(125deg,rgba(255,255,255,.28),transparent 38%,rgba(255,255,255,.08))}
+.news-app.theme-light .local-day-eyebrow,.news-app.theme-light .local-day-date,.news-app.theme-light .local-day-place>span,.news-app.theme-light .local-day-prayer-value small,.news-app.theme-light .local-day-weather>span small,.news-app.theme-light .local-day-unavailable{color:#68746a}
+.news-app.theme-light .local-day-time,.news-app.theme-light .local-day-place>strong,.news-app.theme-light .local-day-prayer-value strong,.news-app.theme-light .local-day-prayer-value>span,.news-app.theme-light .local-day-weather>span strong,.news-app.theme-light .local-day-toggle{color:#27312b}
+.news-app.theme-light .local-day-live-dot{background:#6e9b76;box-shadow:0 0 0 4px rgba(110,155,118,.14)}
+.news-app.theme-light .local-day-place>svg,.news-app.theme-light .local-day-place>span svg,.news-app.theme-light .local-day-weather>svg,.news-app.theme-light .local-day-weather button svg,.news-app.theme-light .local-day-toggle span{color:#6e9b76}
+.news-app.theme-light .local-day-bottom,.news-app.theme-light .local-day-toggle{border-color:rgba(92,133,102,.16)}
+.news-app.theme-light .local-day-bottom{background:rgba(226,238,226,.28)}
+.news-app.theme-light .local-day-weather button{border-color:rgba(92,133,102,.24);color:#27312b}
+.news-app.theme-light .local-day-schedule>div{background:rgba(106,148,113,.1)}
+.news-app.theme-light .local-day-hint{color:#52775a}
+.news-app.theme-dark .local-day-widget{border-color:rgba(222,237,247,.3);background:rgba(26,38,49,.72);backdrop-filter:blur(28px) saturate(140%);box-shadow:0 18px 40px rgba(7,12,18,.32),inset 0 1px 0 rgba(239,248,255,.24)}
+.news-app.theme-dark .local-day-widget::after{background:linear-gradient(125deg,rgba(188,218,237,.1),transparent 42%,rgba(205,228,240,.04))}
+.news-app.theme-dark .local-day-clock>.local-day-eyebrow::after{width:12px;height:12px;margin-inline-start:3px;border-radius:50%;background:#d8e8e8;box-shadow:inset -4px -1px 0 1px #253440,0 0 12px rgba(196,223,231,.28);content:""}
+.news-app.theme-dark .local-day-bottom{background:rgba(8,14,20,.12)}
+@media(max-width:760px){
+  .news-app.is-home .compose-shortcuts button,.news-app.is-home .compose-shortcuts a{min-height:48px;font-size:16px!important;font-weight:750!important}
+  .news-app.is-home .compose-shortcuts button svg,.news-app.is-home .compose-shortcuts a svg{width:22px;height:22px}
+  .news-app.is-home .compose-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;min-width:0}
+  .news-app.is-home .compose-shortcuts button,.news-app.is-home .compose-shortcuts a{min-width:0;gap:6px;padding-inline:4px;font-size:clamp(11px,3.6vw,14px)!important;white-space:normal!important}
+  .news-app.is-home .compose-shortcuts button svg,.news-app.is-home .compose-shortcuts a svg{width:20px;height:20px;flex:none}
+  .news-app.is-home .feed-column>.local-day-widget{margin:12px 12px 16px}
+  .news-app.is-home .post-header strong{font-size:16px}
+  .news-app.is-home .post-header small{font-size:13px}
+  .news-app.is-home .post-actions button{font-size:12px;font-weight:700}
+  .news-app.is-home .post-text{font-size:17px}
+  .news-app .local-day-top{grid-template-columns:minmax(0,1fr) minmax(100px,.7fr);gap:8px;padding:12px 13px 10px}
+  .news-app .local-day-time{font-size:34px}
+  .news-app .local-day-eyebrow{font-size:11px}
+  .news-app .local-day-date{max-width:100%;overflow:hidden;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+  .news-app .local-day-place>strong{font-size:15px}
+  .news-app .local-day-place>span{min-width:0;max-width:100%;overflow:hidden;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+  .news-app .local-day-bottom{padding:9px 13px;gap:7px}
+  .news-app .local-day-prayer-value{gap:6px}
+  .news-app .local-day-prayer-value strong,.news-app .local-day-prayer-value>span{font-size:16px}
+  .news-app .local-day-prayer-value small{font-size:12px}
+  .news-app .local-day-weather button{max-width:150px;min-height:40px;padding:6px 8px;font-size:12px}
+  .news-app .local-day-schedule{grid-template-columns:repeat(3,minmax(0,1fr));padding:0 13px 12px}
+  .news-app .local-day-toggle{padding-inline:13px}
+}

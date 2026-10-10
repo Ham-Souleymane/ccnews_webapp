@@ -1,0 +1,8 @@
+- Keep news preview state in a dedicated React context and shared news components; this isolates the civilian experience from preserved Fisco source.
+- Preview account forms and social actions are session-only simulations, never real authentication or delivery; this keeps the design-only scope explicit.
+- Load the interactive event map lazily after hydration; browser map libraries must not execute during SSR.
+- Keep legacy published accounting URLs as redirects to the news home; existing links should not become broken pages.
+- Use a shared three-language dictionary and locale direction for news UI; all screens should switch language consistently.
+- Keep secondary page headers in NewsShell and focused chat/settings/edit views free of the main dock; this prevents duplicate chrome and preserves usable screen space.
+- Use one bounded scrollable body inside news sheets and disable CSS translation on mobile; this keeps every picker inside the viewport.
+- Project event coordinates through the live map camera rather than fixed screen positions; pins must move with pan and zoom.

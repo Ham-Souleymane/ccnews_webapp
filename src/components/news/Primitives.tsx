@@ -200,7 +200,9 @@ export function Reveal({
   children,
   className = "",
   delay = 0,
+  dir,
 }: {
+  dir?: string;
   children: ReactNode;
   className?: string;
   delay?: number;
@@ -208,6 +210,7 @@ export function Reveal({
   return (
     <motion.div
       className={className}
+      dir={dir}
       initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       transition={{ duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] }}

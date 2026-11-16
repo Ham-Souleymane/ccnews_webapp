@@ -343,7 +343,7 @@ export function NewsShell({ children }: { children: ReactNode }) {
     setCameraOpen(false);
     void navigate({ to: "/", replace: true });
   };
-  const focused = path === "/chat" || path === "/settings" || path === "/profile/edit";
+  const focused = path === "/chat" || path === "/settings" || path === "/profile/edit" || path === "/about" || path === "/contact" || path === "/authors";
   const guestPrivatePage =
     !me.id && ["/chat", "/profile", "/profile/edit", "/settings"].includes(path);
   const unreadCount = newsNotifications.filter((item) => !item.read).length;
@@ -366,10 +366,16 @@ export function NewsShell({ children }: { children: ReactNode }) {
       ? t("settingsPrivacy")
       : path === "/profile/edit"
         ? t("edit")
-        : path.startsWith("/people/")
-          ? people.find((person) => person.id === path.slice("/people/".length))?.name.trim() ||
-            t("publicProfile")
-          : t(navigation.find((n) => n.to === path)?.word || "feed");
+        : path === "/about"
+          ? t("aboutUs")
+          : path === "/contact"
+            ? t("contactUs")
+            : path === "/authors"
+              ? t("authorsPublishers")
+              : path.startsWith("/people/")
+                ? people.find((person) => person.id === path.slice("/people/".length))?.name.trim() ||
+                  t("publicProfile")
+                : t(navigation.find((n) => n.to === path)?.word || "feed");
   return (
     <div
       ref={appRef}

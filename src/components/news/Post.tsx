@@ -86,6 +86,23 @@ function formatPostAge(hours: number, locale: "fr" | "ar" | "en", justNow: strin
   return new Intl.RelativeTimeFormat(locale, { numeric: "always" }).format(-value, unit);
 }
 
+function formatFullDate(isoString: string, locale: "fr" | "ar" | "en"): string {
+  try {
+    const date = new Date(isoString);
+    if (isNaN(date.getTime())) return "";
+    const loc = locale === "ar" ? "ar-DZ" : locale === "fr" ? "fr-FR" : "en-GB";
+    return date.toLocaleString(loc, {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  } catch {
+    return "";
+  }
+}
+
 function ReactionControl({
   children,
   onClick,
@@ -980,8 +997,34 @@ export function Post({ post, onTagSelect }: { post: PostType; onTagSelect?: (tag
             <strong>{person.name}</strong>
             <small>
               {post.shared ? "↗ " : ""}
-              {formatPostAge(post.created, locale, t("justNow"))} · <Globe2 size={11} />
+              {formatPostAge(post.created, locale, t("justNow"))}
+              {post.publishedAt ? (
+                <>
+                  {" · "}
+                  <time dateTime={post.publishedAt} className="post-full-date">
+                    {formatFullDate(post.publishedAt, locale)}
+                  </time>
+                </>
+              ) : null}
+              {" "}· <Globe2 size={11} />
             </small>
+            {post.updatedAt ? (
+              <span className="post-updated-badge">
+                {t("updatedAt")}: {formatFullDate(post.updatedAt, locale)}
+              </span>
+            ) : null}
+            {(post.sourceName || post.sourceUrl) ? (
+              <span className="post-source-line">
+                {t("publishedBy")}:{" "}
+                {post.sourceUrl ? (
+                  <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer">
+                    {post.sourceName || post.sourceUrl}
+                  </a>
+                ) : (
+                  <span>{post.sourceName}</span>
+                )}
+              </span>
+            ) : null}
           </span>
         </Link>
         <IconButton
@@ -1089,6 +1132,18 @@ export function Post({ post, onTagSelect }: { post: PostType; onTagSelect?: (tag
           )}
         </div>
       )}
+            {(post.sourceName || post.sourceUrl) ? (
+        <div className="post-source-footer" style={{ padding: "0.25rem 1rem 0.5rem", fontSize: "0.75rem", color: "var(--muted-foreground)" }}>
+          <span>{t("publishedBy")}: </span>
+          {post.sourceUrl ? (
+            <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--primary)", textDecoration: "underline" }}>
+              {post.sourceName || post.sourceUrl}
+            </a>
+          ) : (
+            <span>{post.sourceName}</span>
+          )}
+        </div>
+      ) : null}
       <div className="post-actions">
         <ReactionControl
           buttonClassName={liked ? "is-liked" : ""}
@@ -1210,7 +1265,41 @@ export function Post({ post, onTagSelect }: { post: PostType; onTagSelect?: (tag
             commentsTouchStartY.current = null;
             setCommentsDrag(0);
           }}
-        >
+                >
+          {(post.sourceName || post.sourceUrl || post.publishedAt) && (
+            <div
+              className="post-detail-source"
+              style={{
+                padding: "0.75rem 1rem",
+                margin: "0 0.5rem 0.75rem",
+                borderRadius: "12px",
+                border: "1px solid var(--news-line, #e5e7eb)",
+                background: "var(--card, #fafafa)",
+                fontSize: "0.8rem",
+              }}
+            >
+              <div style={{ fontWeight: 600, color: "var(--foreground)" }}>
+                {person.name}
+              </div>
+              {post.publishedAt && (
+                <div style={{ color: "var(--muted-foreground)", fontSize: "0.75rem", marginTop: 2 }}>
+                  {t("publishedOn")}: {formatFullDate(post.publishedAt, locale)}
+                </div>
+              )}
+              {(post.sourceName || post.sourceUrl) && (
+                <div style={{ color: "var(--muted-foreground)", fontSize: "0.75rem", marginTop: 2 }}>
+                  {t("publishedBy")}:{" "}
+                  {post.sourceUrl ? (
+                    <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--primary)", textDecoration: "underline" }}>
+                      {post.sourceName || post.sourceUrl}
+                    </a>
+                  ) : (
+                    <span>{post.sourceName}</span>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
           {post.comments.map((comment, index) => renderComment(comment, index))}
           {!post.comments.length && (
             <p className="text-muted-foreground py-8 text-center">{t("empty")}</p>

@@ -150,7 +150,6 @@ const words = {
     emoji: "Emoji",
     bold: "Gras",
     italic: "Italique",
-    title: "Titre",
     list: "Liste",
     quote: "Citation",
     postplaceholder: "Partagez ce qui se passe…",
@@ -196,6 +195,32 @@ const words = {
     prayerAsr: "Asr",
     prayerMaghrib: "Maghreb",
     prayerIsha: "Icha",
+    aboutUs: "À propos de nous",
+    contactUs: "Nous contacter",
+    authorsPublishers: "Auteurs et éditeurs",
+    privacyPolicy: "Politique de confidentialité",
+    terms: "Conditions d'utilisation",
+    aboutContact: "À propos et contact",
+    website: "Site web",
+    aboutMission: "Plateforme d'actualités communautaire",
+    publicProfile: "Profil",
+    updatedAt: "Mis à jour",
+    publishedBy: "Source",
+    publishedOn: "Publié le",
+    authorsTitle: "Auteurs et éditeurs",
+    authorsSubtitle: "Contributeurs de C.C.NEWS",
+    viewProfile: "Voir le profil",
+    contactEmailLabel: "E-mail",
+    contactPhoneLabel: "Téléphone",
+    contactFormTitle: "Envoyer un message",
+    contactFormName: "Votre nom",
+    contactFormMessage: "Votre message",
+    contactFormSend: "Envoyer",
+    contactFormSent: "Message envoyé !",    aboutOwner: "Propriétaire et éditeur",
+    aboutContent: "C.C.NEWS est une plateforme d'actualités communautaire qui connecte les citoyens algériens et met en valeur les voix locales, les événements et les histoires de terrain.",
+    aboutSourcing: "Le contenu est publié par des contributeurs enregistrés, des journalistes et des reporters citoyens. Tout le contenu est modéré par notre équipe éditoriale.",
+    aboutCorrections: "Pour signaler une erreur ou demander une correction, contactez notre rédaction à",
+    contactTitle: "Coordonnées directes",
   },
   en: {
     feed: "News feed",
@@ -332,7 +357,6 @@ const words = {
     emoji: "Emoji",
     bold: "Bold",
     italic: "Italic",
-    title: "Title",
     list: "List",
     quote: "Quote",
     postplaceholder: "Share what’s happening…",
@@ -378,6 +402,32 @@ const words = {
     prayerAsr: "Asr",
     prayerMaghrib: "Maghrib",
     prayerIsha: "Isha",
+    aboutUs: "About Us",
+    contactUs: "Contact Us",
+    authorsPublishers: "Authors & Publishers",
+    privacyPolicy: "Privacy Policy",
+    terms: "Terms of Use",
+    aboutContact: "About & Contact",
+    website: "Website",
+    aboutMission: "Community news platform",
+    publicProfile: "Profile",
+    updatedAt: "Updated",
+    publishedBy: "Source",
+    publishedOn: "Published on",
+    authorsTitle: "Authors & Publishers",
+    authorsSubtitle: "C.C.NEWS contributors",
+    viewProfile: "View profile",
+    contactEmailLabel: "Email",
+    contactPhoneLabel: "Phone",
+    contactFormTitle: "Send a message",
+    contactFormName: "Your name",
+    contactFormMessage: "Your message",
+    contactFormSend: "Send",
+    contactFormSent: "Message sent!",    aboutOwner: "Owner & Publisher",
+    aboutContent: "C.C.NEWS is a community-first news platform connecting Algerian citizens and amplifying local voices, events, and ground-level stories.",
+    aboutSourcing: "Content is published by registered contributors, journalists, and citizen reporters. All content is moderated by our editorial team.",
+    aboutCorrections: "To report an error or request a correction, contact our editorial team at",
+    contactTitle: "Direct contact details",
   },
   ar: {
     feed: "آخر الأخبار",
@@ -508,7 +558,6 @@ const words = {
     emoji: "رمز تعبيري",
     bold: "عريض",
     italic: "مائل",
-    title: "عنوان",
     list: "قائمة",
     quote: "اقتباس",
     postplaceholder: "شارك ما يحدث…",
@@ -554,6 +603,32 @@ const words = {
     prayerAsr: "العصر",
     prayerMaghrib: "المغرب",
     prayerIsha: "العشاء",
+    aboutUs: "من نحن",
+    contactUs: "اتصل بنا",
+    authorsPublishers: "المؤلفون والناشرون",
+    privacyPolicy: "سياسة الخصوصية",
+    terms: "شروط الاستخدام",
+    aboutContact: "حول التطبيق والتواصل",
+    website: "الموقع الإلكتروني",
+    aboutMission: "منصة أخبار مجتمعية",
+    publicProfile: "الملف الشخصي",
+    updatedAt: "تم التحديث",
+    publishedBy: "المصدر",
+    publishedOn: "نُشر في",
+    authorsTitle: "المؤلفون والناشرون",
+    authorsSubtitle: "مساهمو C.C.NEWS",
+    viewProfile: "عرض الملف",
+    contactEmailLabel: "البريد الإلكتروني",
+    contactPhoneLabel: "الهاتف",
+    contactFormTitle: "أرسل رسالة",
+    contactFormName: "اسمك",
+    contactFormMessage: "رسالتك",
+    contactFormSend: "إرسال",
+    contactFormSent: "تم إرسال الرسالة!",    aboutOwner: "المالك والناشر",
+    aboutContent: "C.C.NEWS منصة أخبار مجتمعية تربط المواطنين الجزائريين وتبرز الأصوات المحلية والأحداث والقصص الميدانية.",
+    aboutSourcing: "يتم نشر المحتوى من قِبل مساهمين مسجلين وصحفيين ومراسلين مواطنين. يخضع جميع المحتوى للمراجعة من قبل فريق التحرير.",
+    aboutCorrections: "للإبلاغ عن خطأ أو طلب تصحيح، اتصل بفريق التحرير لدينا على",
+    contactTitle: "معلومات الاتصال المباشر",
   },
 };
 export type Word = keyof typeof words.fr;
@@ -592,6 +667,10 @@ export type Post = {
   shared?: boolean;
   expires?: number;
   created: number;
+  publishedAt?: string;
+  updatedAt?: string;
+  sourceName?: string;
+  sourceUrl?: string;
 };
 export type NewsComment = {
   id?: string;
@@ -660,6 +739,10 @@ type PostRow = {
   location: string | null;
   created_at: string;
   expires_at: string | null;
+  source_name: string | null;
+  source_url: string | null;
+  published_at: string | null;
+  updated_at: string | null;
   author: ProfileRow | null;
   comments: {
     id: string;
@@ -747,6 +830,10 @@ function mapPostRows(rows: PostRow[], userId: string): Post[] {
       saved: post.saves.some((save) => save.user_id === userId),
       ...(post.expires_at ? { expires: Date.parse(post.expires_at) } : {}),
       created: Math.max(0, Math.floor((Date.now() - Date.parse(post.created_at)) / 3600000)),
+      publishedAt: post.published_at ?? post.created_at,
+      ...(post.updated_at && post.updated_at !== post.created_at ? { updatedAt: post.updated_at } : {}),
+      ...(post.source_name ? { sourceName: post.source_name } : {}),
+      ...(post.source_url ? { sourceUrl: post.source_url } : {}),
     };
   });
 }

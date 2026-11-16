@@ -271,3 +271,30 @@ html body .news-sheet-page.comments-dragging{transform:translate(-50%,calc(var(-
 .news-app .post-video-frame video{position:absolute;z-index:0;inset:0;object-fit:cover;background:#000}
 .news-app .post-header+.post-video-frame,.news-app .post-header+.post-photo-grid{margin-top:12px}
 .news-app .post-actions>.news-icon{width:100%;height:auto;min-width:0;aspect-ratio:1;padding:0;border-radius:50%!important;justify-self:center;align-self:center}
+
+/* == Google Play compliance metadata ============================================================= */
+.news-app .post-full-date{font-size:.82em;opacity:.72;font-style:normal}
+.news-app .post-updated-badge{display:block;font-size:.72rem;color:var(--primary);font-weight:600;margin-top:2px}
+.news-app .post-source-line{display:block;font-size:.72rem;color:var(--muted-foreground);margin-top:1px}
+.news-app .post-source-line a{color:var(--primary);text-decoration:underline}
+
+/* == Compliance pages (About / Contact / Authors) ================================================ */
+.news-app .compliance-page{padding:20px 16px 48px;max-width:640px;display:grid;gap:28px}
+.news-app .compliance-card{padding:20px;border:1px solid var(--news-line);border-radius:18px;background:var(--card);box-shadow:var(--news-light-shadow)}
+.news-app .compliance-card h2{margin:0 0 10px;font-size:17px;font-weight:700;color:var(--primary)}
+.news-app .compliance-card p{margin:0 0 8px;font-size:14px;line-height:1.6;color:var(--foreground)}
+.news-app .compliance-card p:last-child{margin-bottom:0}
+.news-app .compliance-contact-link{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--news-line);border-radius:14px;background:var(--news-glass);color:var(--foreground);text-decoration:none;font-size:15px;font-weight:600;transition:background .18s}
+.news-app .compliance-contact-link:hover{background:var(--secondary)}
+.news-app .compliance-contact-link svg{flex:none;color:var(--primary)}
+.news-app .compliance-contact-link small{display:block;color:var(--muted-foreground);font-size:12px;font-weight:400}
+.news-app .authors-grid{display:grid;gap:14px}
+.news-app .author-card{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--news-line);border-radius:16px;background:var(--card);text-decoration:none;color:var(--foreground);transition:background .18s}
+.news-app .author-card:hover{background:var(--secondary)}
+.news-app .author-card-info{min-width:0;flex:1}
+.news-app .author-card-info strong{display:block;font-size:15px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.news-app .author-card-info small{display:block;color:var(--muted-foreground);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.news-app .contact-form{display:grid;gap:12px;padding:16px;border:1px solid var(--news-line);border-radius:16px;background:var(--card)}
+.news-app .contact-form label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--muted-foreground)}
+.news-app .contact-form .news-input{padding:10px 14px;border:1px solid var(--news-line);border-radius:10px;background:var(--secondary);color:var(--foreground);font-size:14px;font-family:inherit}
+.news-app .contact-form .news-input:focus{outline:2px solid color-mix(in oklab,var(--primary) 48%,transparent);outline-offset:1px}

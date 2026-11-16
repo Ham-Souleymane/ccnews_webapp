@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.C.NEWS — Community News Platform</title>
+  <meta name="description" content="C.C.NEWS is a community-first news platform connecting Algerian citizens and amplifying local voices, events, and ground-level stories." />
+  <style>
+    :root {
+      --orange: #f97316;
+      --orange-dark: #c2550e;
+      --bg: #fff;
+      --surface: #fafafa;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0f0f;
+        --surface: #1a1a1a;
+        --border: #2a2a2a;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 0 24px; height: 60px;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--orange); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px; letter-spacing: -0.5px;
+    }
+    .nav-brand span { font-weight: 700; font-size: 17px; color: var(--text); }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links a {
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none;
+      transition: background .15s, color .15s;
+    }
+    .nav-links a:hover { background: var(--surface); color: var(--text); }
+    .lang-btn {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: none; color: var(--muted); font-size: 13px; cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 80px 24px 60px;
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, color-mix(in srgb, var(--orange) 12%, transparent), transparent);
+    }
+    .hero-badge {
+      display: inline-block; margin-bottom: 20px;
+      padding: 5px 14px; border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--orange) 40%, transparent);
+      background: color-mix(in srgb, var(--orange) 10%, transparent);
+      color: var(--orange); font-size: 13px; font-weight: 600;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 800; letter-spacing: -1px; line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero p { max-width: 520px; margin: 0 auto 32px; color: var(--muted); font-size: 1.05rem; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px; border-radius: 999px;
+      background: var(--orange); color: #fff;
+      font-weight: 700; font-size: 15px; text-decoration: none;
+      box-shadow: 0 4px 20px color-mix(in srgb, var(--orange) 40%, transparent);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 24px color-mix(in srgb, var(--orange) 50%, transparent); }
+
+    /* Sections */
+    section { padding: 64px 24px; max-width: 860px; margin: 0 auto; }
+    section + section { border-top: 1px solid var(--border); }
+    .section-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; }
+    h2 { font-size: clamp(1.6rem, 4vw, 2rem); font-weight: 700; margin-bottom: 20px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card {
+      padding: 20px; border-radius: var(--radius);
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* Contact links */
+    .contact-links { display: grid; gap: 12px; margin-top: 24px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 20px; border-radius: var(--radius);
+      border: 1px solid var(--border); background: var(--surface);
+      text-decoration: none; color: var(--text); font-weight: 600;
+      transition: border-color .15s;
+    }
+    .contact-link:hover { border-color: var(--orange); }
+    .contact-link .icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: color-mix(in srgb, var(--orange) 12%, transparent);
+      color: var(--orange);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .contact-link small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+
+    /* Policy text */
+    .policy-body { font-size: 15px; color: var(--muted); display: grid; gap: 20px; }
+    .policy-body h3 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .policy-body p { line-height: 1.7; }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 32px 24px 48px;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 13px;
+    }
+    footer a { color: var(--orange); text-decoration: none; }
+
+    /* Mobile nav */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+    }
+
+    /* RTL support */
+    [dir="rtl"] .contact-link { flex-direction: row-reverse; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-logo">CC</div>
+    <span>C.C.NEWS</span>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#authors">Authors</a>
+    <a href="#contact">Contact</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#terms">Terms</a>
+  </div>
+  <button class="lang-btn" onclick="cycleLang()">🌐 EN</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Community News Platform 🇩🇿</div>
+  <h1>Your local news,<br /><span>amplified</span>.</h1>
+  <p>C.C.NEWS connects Algerian citizens and amplifies local voices, events, and ground-level stories in real time.</p>
+  <a class="btn-primary" href="https://play.google.com/store/apps/details?id=YOUR_APP_ID" target="_blank" rel="noopener noreferrer">
+    ▶ &nbsp;Download on Google Play
+  </a>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Us</div>
+  <h2>Who we are</h2>
+  <p>C.C.NEWS is a community-first news platform that connects Algerian citizens and amplifies local voices, events, and ground-level stories. We are committed to accurate, transparent, and community-driven journalism.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>🏢 Owner &amp; Publisher</h3>
+      <p><strong>[PUBLISHER_NAME]</strong><br/>[COMPANY_ADDRESS]</p>
+    </div>
+    <div class="card">
+      <h3>📰 Editorial Mission</h3>
+      <p>Provide timely, verified, and community-driven news covering local events, civic issues, and citizen stories across Algeria.</p>
+    </div>
+    <div class="card">
+      <h3>✍️ Content Sourcing</h3>
+      <p>Content is published by registered contributors, journalists, and citizen reporters. All content is moderated by our editorial team.</p>
+    </div>
+    <div class="card">
+      <h3>🔄 Corrections Policy</h3>
+      <p>To report an error contact <a href="mailto:contact@ccnews.app">contact@ccnews.app</a>. We publish corrections promptly and transparently.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHORS -->
+<section id="authors">
+  <div class="section-label">Authors &amp; Publishers</div>
+  <h2>Our contributors</h2>
+  <p>C.C.NEWS is powered by a diverse community of registered contributors — journalists, field reporters, and engaged citizens. Every author's name and publication date is displayed on every article.</p>
+  <div class="card-grid">
+    <div class="card">
+      <h3>🎙️ Citizen Reporters</h3>
+      <p>Registered community members who share news, photos, and videos from their neighborhoods and cities.</p>
+    </div>
+    <div class="card">
+      <h3>📝 Editors &amp; Journalists</h3>
+      <p>Professional journalists and editors who verify, contextualize, and enrich community-sourced stories.</p>
+    </div>
+    <div class="card">
+      <h3>📡 Aggregated Sources</h3>
+      <p>When content is aggregated from an external source, the original source name and URL are always credited.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact Us</div>
+  <h2>Get in touch</h2>
+  <p>Have a question, want to report an error, or interested in contributing? Reach us through any of the channels below.</p>
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:contact@ccnews.app">
+      <div class="icon">✉️</div>
+      <div>
+        Email
+        <small>contact@ccnews.app</small>
+      </div>
+    </a>
+    <a class="contact-link" href="tel:+213XXXXXXXXX">
+      <div class="icon">📞</div>
+      <div>
+        Phone
+        <small>+213 XXX XXX XXX</small>
+      </div>
+    </a>
+    <a class="contact-link" href="https://whatsapp.com/channel/0029VbE1adEDJ6GtOJpnUN3e" target="_blank" rel="noopener noreferrer">
+      <div class="icon">💬</div>
+      <div>
+        WhatsApp Channel
+        <small>Follow our official channel</small>
+      </div>
+    </a>
+    <a class="contact-link" href="https://t.me/+L3NjNFhjnWswMDFk" target="_blank" rel="noopener noreferrer">
+      <div class="icon">✈️</div>
+      <div>
+        Telegram Channel
+        <small>Join our Telegram community</small>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section id="privacy">
+  <div class="section-label">Privacy Policy</div>
+  <h2>Your privacy matters</h2>
+  <div class="policy-body">
+    <div>
+      <h3>1. Data We Collect</h3>
+      <p>We collect information you provide when creating an account (name, email, profile photo), content you post (text, photos, videos, location tags), and usage data (device type, app interactions) to improve the service.</p>
+    </div>
+    <div>
+      <h3>2. How We Use Your Data</h3>
+      <p>Your data is used to operate and personalize the C.C.NEWS service, send notifications you have opted into, moderate content to maintain community standards, and comply with applicable law.</p>
+    </div>
+    <div>
+      <h3>3. Data Sharing</h3>
+      <p>We do not sell your personal data. We may share data with service providers (hosting, analytics) under strict confidentiality agreements, or with authorities when required by law.</p>
+    </div>
+    <div>
+      <h3>4. Your Rights</h3>
+      <p>You may request access to, correction of, or deletion of your personal data at any time by contacting <a href="mailto:contact@ccnews.app">contact@ccnews.app</a>. Algerian users are protected under Law 18-07 on personal data protection.</p>
+    </div>
+    <div>
+      <h3>5. Data Retention</h3>
+      <p>We retain account data for as long as your account is active. Deleted posts are removed from our servers within 30 days.</p>
+    </div>
+    <div>
+      <h3>6. Cookies &amp; Analytics</h3>
+      <p>The app and website use minimal analytics to understand usage patterns. No third-party advertising cookies are used.</p>
+    </div>
+    <div>
+      <h3>7. Contact</h3>
+      <p>For privacy inquiries contact us at <a href="mailto:contact@ccnews.app">contact@ccnews.app</a> or write to [COMPANY_ADDRESS].</p>
+    </div>
+    <p style="font-size:13px">Last updated: November 2026</p>
+  </div>
+</section>
+
+<!-- TERMS -->
+<section id="terms">
+  <div class="section-label">Terms of Use</div>
+  <h2>Terms &amp; Conditions</h2>
+  <div class="policy-body">
+    <div>
+      <h3>1. Acceptance</h3>
+      <p>By using C.C.NEWS you agree to these terms. If you do not agree, please do not use the service.</p>
+    </div>
+    <div>
+      <h3>2. User Content</h3>
+      <p>You retain ownership of content you post. By posting, you grant C.C.NEWS a non-exclusive, royalty-free licence to display, distribute, and promote that content within the service.</p>
+    </div>
+    <div>
+      <h3>3. Prohibited Content</h3>
+      <p>You may not post content that is false, defamatory, hateful, sexually explicit, or that infringes third-party intellectual property rights. Violations may result in account suspension.</p>
+    </div>
+    <div>
+      <h3>4. Editorial Moderation</h3>
+      <p>C.C.NEWS reserves the right to remove content that violates these terms or applicable law, without prior notice.</p>
+    </div>
+    <div>
+      <h3>5. Limitation of Liability</h3>
+      <p>The service is provided "as is". C.C.NEWS is not liable for damages arising from your use of the platform beyond what is required by applicable law.</p>
+    </div>
+    <div>
+      <h3>6. Governing Law</h3>
+      <p>These terms are governed by the laws of Algeria. Disputes shall be resolved in the competent courts of [COMPANY_ADDRESS city].</p>
+    </div>
+    <div>
+      <h3>7. Changes</h3>
+      <p>We may update these terms. Continued use after changes constitutes acceptance. Last updated: November 2026.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <strong>[PUBLISHER_NAME]</strong> · C.C.NEWS · [COMPANY_ADDRESS]</p>
+  <p style="margin-top:8px">
+    <a href="mailto:contact@ccnews.app">contact@ccnews.app</a> ·
+    <a href="#privacy">Privacy Policy</a> ·
+    <a href="#terms">Terms of Use</a>
+  </p>
+</footer>
+
+<script>
+  // Simple language cycle (FR / AR / EN)
+  const langs = ['EN', 'FR', 'AR'];
+  let idx = 0;
+  function cycleLang() {
+    idx = (idx + 1) % langs.length;
+    const lang = langs[idx];
+    document.querySelector('.lang-btn').textContent = '🌐 ' + lang;
+    document.documentElement.lang = lang.toLowerCase();
+    document.documentElement.dir = lang === 'AR' ? 'rtl' : 'ltr';
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
+

@@ -11,7 +11,14 @@ import {
   Sun,
   Globe2,
   Search,
+  Info,
+  Mail,
+  Users,
+  Shield,
+  FileText,
+  ExternalLink,
 } from "lucide-react";
+import { AppConfig } from "@/lib/app-config";
 import { Button } from "@/components/ui/button";
 import { useNews } from "@/lib/news/store";
 import { Avatar, LanguagePicker, Reveal } from "./Primitives";
@@ -46,6 +53,8 @@ export function SettingsPage() {
   const showAppearance =
     preferencesSection || matches(t("appearance"), t("settingsAppearanceDescription"));
   const showSound = preferencesSection || matches(t("sound"), t("settingsSoundDescription"));
+  const aboutSection = matches(t("aboutContact"));
+  const showAbout = aboutSection || matches(t("aboutUs"), t("contactUs"), t("authorsPublishers"), t("privacyPolicy"), t("terms"), t("website"));
 
   useEffect(() => {
     if (!transitionTheme) return;
@@ -206,7 +215,72 @@ export function SettingsPage() {
         </section>
       ) : null}
 
-      {query && !showProfile && !showRole && !showLanguage && !showAppearance && !showSound ? (
+      {showAbout ? (
+        <section className="settings-section">
+          <h2>{t("aboutContact")}</h2>
+          <div className="settings-group">
+            <Button asChild variant="ghost" className="settings-row">
+              <Link to="/about">
+                <Info />
+                <span className="settings-row-copy">
+                  <strong>{t("aboutUs")}</strong>
+                  <small>C.C.NEWS · {t("aboutMission")}</small>
+                </span>
+                <ChevronRight />
+              </Link>
+            </Button>
+            <Button asChild variant="ghost" className="settings-row">
+              <Link to="/contact">
+                <Mail />
+                <span className="settings-row-copy">
+                  <strong>{t("contactUs")}</strong>
+                  <small>{AppConfig.contactEmail}</small>
+                </span>
+                <ChevronRight />
+              </Link>
+            </Button>
+            <Button asChild variant="ghost" className="settings-row">
+              <Link to="/authors">
+                <Users />
+                <span className="settings-row-copy">
+                  <strong>{t("authorsPublishers")}</strong>
+                </span>
+                <ChevronRight />
+              </Link>
+            </Button>
+            <Button asChild variant="ghost" className="settings-row">
+              <a href={`${AppConfig.websiteUrl}/privacy`} target="_blank" rel="noopener noreferrer">
+                <Shield />
+                <span className="settings-row-copy">
+                  <strong>{t("privacyPolicy")}</strong>
+                </span>
+                <ChevronRight />
+              </a>
+            </Button>
+            <Button asChild variant="ghost" className="settings-row">
+              <a href={`${AppConfig.websiteUrl}/terms`} target="_blank" rel="noopener noreferrer">
+                <FileText />
+                <span className="settings-row-copy">
+                  <strong>{t("terms")}</strong>
+                </span>
+                <ChevronRight />
+              </a>
+            </Button>
+            <Button asChild variant="ghost" className="settings-row">
+              <a href={AppConfig.websiteUrl} target="_blank" rel="noopener noreferrer">
+                <Globe2 />
+                <span className="settings-row-copy">
+                  <strong>{t("website")}</strong>
+                  <small>{AppConfig.websiteUrl}</small>
+                </span>
+                <ExternalLink size={16} />
+              </a>
+            </Button>
+          </div>
+        </section>
+      ) : null}
+
+      {query && !showProfile && !showRole && !showLanguage && !showAppearance && !showSound && !showAbout ? (
         <p className="settings-empty">{t("noSettingsResults")}</p>
       ) : null}
 

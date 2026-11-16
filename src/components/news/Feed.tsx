@@ -98,20 +98,18 @@ export function Feed() {
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const filtered = posts.filter(
     (post) =>
+      Boolean(post.publishedAt || typeof post.created === "number") &&
       (!post.expires || post.expires > Date.now()) &&
       (!selectedTag ||
         post.tags?.some((tag) => tag.toLocaleLowerCase() === selectedTag.toLocaleLowerCase())),
   );
-  const relevance = (post: (typeof posts)[number]) => {
-    const freshness = 40 / (1 + post.created / 24);
-    const communityLikes = Math.max(0, post.likes - Number(Boolean(post.liked)));
-    const communityComments = post.comments.filter((comment) => comment.authorId !== me.id).length;
-    const engagement = Math.log2(1 + communityLikes * 2 + communityComments * 4) * 2;
-    return freshness + engagement;
-  };
   const sorted = [...filtered].sort((first, second) => {
-    const scoreDifference = relevance(second) - relevance(first);
-    return Math.abs(scoreDifference) > 0.01 ? scoreDifference : first.created - second.created;
+    const timeFirst = first.publishedAt ? Date.parse(first.publishedAt) : Date.now() - first.created * 3600000;
+    const timeSecond = second.publishedAt ? Date.parse(second.publishedAt) : Date.now() - second.created * 3600000;
+    if (!isNaN(timeFirst) && !isNaN(timeSecond) && timeFirst !== timeSecond) {
+      return timeSecond - timeFirst;
+    }
+    return first.created - second.created;
   });
   const { pullDistance, refreshing, indicatorVisible } = usePullToRefresh(
     ".news-app",

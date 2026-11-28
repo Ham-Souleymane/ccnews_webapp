@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-D3jfb0Ew.js";import{_t as t,gt as n}from"./index-CJG--9XP.js";import{t as r}from"./Profile-C1gu7UFE.js";var i=e();function a(){return n({select:e=>e.location.pathname!==`/profile`})?(0,i.jsx)(t,{}):(0,i.jsxs)(i.Fragment,{children:[(0,i.jsx)(r,{}),(0,i.jsx)(t,{})]})}export{a as component};

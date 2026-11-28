@@ -1,0 +1,1 @@
+var e=`/assets/location-art-DIkLMdRW.webp`;export{e as t};

@@ -10,7 +10,7 @@ import { loadEnv } from "vite";
 const supabaseUrl = loadEnv("development", process.cwd(), "VITE_").VITE_SUPABASE_URL;
 
 export default defineConfig({
-  nitro: { preset: "vercel" },
+  nitro: { preset: "netlify" },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
